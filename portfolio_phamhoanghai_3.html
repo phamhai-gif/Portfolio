@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Phạm Hoàng Hải</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1557FF;
+  --blue-light: #4A80FF;
+  --blue-pale: #EBF1FF;
+  --blue-mid: #D0E0FF;
+  --accent: #00B4FF;
+  --white: #FFFFFF;
+  --bg: #F4F7FF;
+  --dark: #0B1120;
+  --gray: #4A5568;
+  --gray-light: #8A94A6;
+  --border: #C8D8F8;
+  --card: rgba(255,255,255,0.96);
+  --shadow: 0 2px 24px rgba(21,87,255,0.09);
+  --shadow-hover: 0 8px 40px rgba(21,87,255,0.16);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 6%; height: 62px;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.3px;
+}
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  text-decoration:none; color: var(--gray);
+  font-size: 0.88rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--blue); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 6% 70px;
+  background: linear-gradient(150deg, #fff 50%, #EBF1FF 100%);
+  position: relative; overflow: hidden;
+}
+.hero-blob-1 {
+  position:absolute; top:-120px; right:-60px;
+  width:520px; height:520px; border-radius:50%;
+  background: radial-gradient(circle, rgba(0,180,255,0.08) 0%, transparent 68%);
+  pointer-events:none;
+}
+.hero-blob-2 {
+  position:absolute; bottom:-80px; left:15%;
+  width:360px; height:360px; border-radius:50%;
+  background: radial-gradient(circle, rgba(21,87,255,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner {
+  max-width: 1080px; margin: 0 auto; width:100%;
+  display: flex; align-items:center; gap: 6%;
+  position:relative; z-index:1;
+}
+.hero-text { flex:1; }
+.pill {
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--blue-pale); color: var(--blue);
+  border: 1px solid var(--blue-mid);
+  border-radius: 50px; padding: 5px 14px;
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.05em; margin-bottom: 1.3rem;
+  animation: fadeUp 0.5s ease both;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+  font-weight: 800; line-height: 1.08;
+  color: var(--dark); margin-bottom: 0.4rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-name em { color: var(--blue); font-style:normal; }
+.hero-major {
+  font-size: 1rem; color: var(--blue-light);
+  font-weight: 600; margin-bottom: 1.1rem;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-desc {
+  font-size: 0.95rem; color: var(--gray); line-height:1.8;
+  max-width: 480px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-chips {
+  display:flex; flex-wrap:wrap; gap:0.5rem;
+  margin-top: 1.3rem;
+  animation: fadeUp 0.9s ease both;
+}
+.chip {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius:50px; padding: 4px 13px;
+  font-size: 0.8rem; color: var(--gray); font-weight:500;
+}
+.hero-btns {
+  margin-top:1.8rem; display:flex; gap:0.9rem; flex-wrap:wrap;
+  animation: fadeUp 1s ease both;
+}
+.btn-solid {
+  background: var(--blue); color:#fff;
+  padding: 11px 26px; border-radius:50px;
+  text-decoration:none; font-weight:600; font-size:0.9rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 18px rgba(21,87,255,0.28);
+}
+.btn-solid:hover { background: var(--blue-light); transform:translateY(-2px); }
+.btn-ghost {
+  border: 2px solid var(--blue); color: var(--blue);
+  padding: 11px 26px; border-radius:50px;
+  text-decoration:none; font-weight:600; font-size:0.9rem;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--blue-pale); }
+.hero-photo { flex:0 0 240px; display:flex; justify-content:center; animation:fadeUp 0.7s ease both; }
+.avatar-ring {
+  width: 215px; height:215px; border-radius:50%;
+  border: 4px solid var(--blue);
+  box-shadow: 0 0 0 10px var(--blue-pale), var(--shadow);
+  overflow:hidden; background: var(--blue-pale);
+  display:flex; align-items:center; justify-content:center;
+}
+.avatar-ring img { width:100%; height:100%; object-fit:cover; }
+
+/* ─── SECTION BASE ─── */
+section { padding: 80px 6%; }
+.wrap { max-width:1080px; margin:0 auto; }
+.s-tag {
+  font-size: 0.74rem; font-weight:700;
+  letter-spacing: 0.12em; text-transform:uppercase;
+  color: var(--blue); margin-bottom:0.4rem;
+}
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800; color: var(--dark);
+  margin-bottom: 2.4rem; line-height:1.2;
+}
+
+/* ─── ABOUT ─── */
+#about { background: var(--white); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+.info-list { list-style:none; }
+.info-row {
+  display:flex; gap:1rem; align-items:flex-start;
+  padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+  font-size:0.93rem;
+}
+.info-row:last-child { border-bottom:none; }
+.i-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+.i-label { font-weight:600; color:var(--blue); min-width:105px; }
+.i-val { color:var(--gray); }
+.goal-box {
+  background: linear-gradient(140deg, var(--blue) 0%, #3A72FF 100%);
+  border-radius: var(--radius); padding:1.8rem; color:#fff;
+}
+.goal-box h3 { font-size:1rem; font-weight:700; margin-bottom:1rem; }
+.goal-box li { list-style:none; padding:0.35rem 0; font-size:0.9rem; opacity:0.9; display:flex; gap:0.6rem; }
+.goal-box li::before { content:'›'; font-size:1.1rem; line-height:1.4; }
+.mission-note {
+  margin-top:1rem; background:var(--blue-pale);
+  border-radius:var(--radius-sm); padding:1.1rem 1.3rem;
+  border:1px solid var(--blue-mid);
+  font-size:0.88rem; color:var(--gray); line-height:1.7;
+}
+.mission-note strong { color:var(--blue); }
+
+/* ─── PROJECTS ─── */
+#projects { background: var(--bg); }
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1.4rem; }
+.p-card {
+  background:var(--card); border-radius:var(--radius);
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  overflow:hidden; cursor:pointer;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.p-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.p-card-head {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+  padding:1.3rem 1.5rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.p-num {
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem; font-weight:800;
+  color:rgba(255,255,255,0.18); line-height:1; flex-shrink:0;
+}
+.p-badge { font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.65); }
+.p-title { font-family:'Be Vietnam Pro',sans-serif; font-size:0.95rem; font-weight:700; color:#fff; line-height:1.35; }
+.p-card-body { padding:1.3rem 1.5rem; }
+.p-desc { font-size:0.88rem; color:var(--gray); line-height:1.75; }
+.p-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1rem; }
+.p-tag {
+  background:var(--blue-pale); border:1px solid var(--blue-mid);
+  color:var(--blue); border-radius:50px;
+  padding:3px 10px; font-size:0.73rem; font-weight:600;
+}
+.p-more {
+  display:inline-flex; align-items:center; gap:4px;
+  margin-top:1rem; font-size:0.82rem; color:var(--blue); font-weight:600;
+}
+
+/* ─── CONCLUSION ─── */
+#conclusion { background: var(--white); }
+.con-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.4rem; }
+.con-card {
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--radius); padding:1.7rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.con-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+.con-icon { font-size:1.8rem; margin-bottom:0.9rem; }
+.con-card h3 { font-family:'Be Vietnam Pro',sans-serif; font-size:0.97rem; font-weight:700; margin-bottom:0.6rem; color:var(--dark); }
+.con-card p { font-size:0.88rem; color:var(--gray); line-height:1.75; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark); color: rgba(255,255,255,0.5);
+  text-align:center; padding:2rem 6%;
+  font-size:0.85rem;
+}
+footer b { color: var(--accent); font-weight:600; }
+
+/* ─── MODAL ─── */
+.overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background: rgba(10,17,32,0.6);
+  backdrop-filter: blur(6px);
+  align-items:flex-start; justify-content:center;
+  padding: 30px 16px;
+  overflow-y: auto;
+}
+.overlay.open { display:flex; }
+.modal {
+  background: var(--white); border-radius: 18px;
+  max-width: 760px; width:100%;
+  box-shadow: 0 24px 80px rgba(21,87,255,0.18);
+  animation: mIn 0.28s ease; margin: auto;
+}
+@keyframes mIn { from{transform:translateY(28px);opacity:0} to{transform:translateY(0);opacity:1} }
+.m-head {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+  padding: 1.8rem 2rem; border-radius:18px 18px 0 0;
+  position: relative;
+}
+.m-head h2 { font-family:'Be Vietnam Pro',sans-serif; font-size:1.15rem; font-weight:800; color:#fff; line-height:1.3; }
+.m-head p { font-size:0.8rem; color:rgba(255,255,255,0.72); margin-top:0.3rem; }
+.m-close {
+  position:absolute; top:1.1rem; right:1.3rem;
+  background:rgba(255,255,255,0.18); border:none; color:#fff;
+  width:30px; height:30px; border-radius:50%;
+  font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition: background 0.2s;
+}
+.m-close:hover { background:rgba(255,255,255,0.32); }
+.m-body { padding:2rem; }
+.m-section { margin-bottom:1.8rem; }
+.m-section:last-child { margin-bottom:0; }
+.m-section-title {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--blue); margin-bottom:0.8rem;
+  padding-bottom:0.5rem; border-bottom:2px solid var(--blue-mid);
+}
+.m-section p { font-size:0.93rem; color:var(--gray); line-height:1.8; }
+.m-section ul { list-style:none; }
+.m-section ul li {
+  font-size:0.91rem; color:var(--gray); padding:0.3rem 0;
+  display:flex; gap:0.6rem; align-items:flex-start; line-height:1.65;
+}
+.m-section ul li::before { content:'▸'; color:var(--blue); flex-shrink:0; margin-top:1px; }
+.m-section ul li strong { color:var(--dark); }
+.m-table { width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:0.5rem; }
+.m-table th {
+  background:var(--blue-pale); color:var(--blue);
+  padding:8px 12px; text-align:left; font-weight:700;
+  font-size:0.8rem;
+}
+.m-table td { padding:8px 12px; border-bottom:1px solid var(--border); color:var(--gray); vertical-align:top; }
+.m-table tr:last-child td { border-bottom:none; }
+.m-block {
+  background: var(--bg); border-radius:var(--radius-sm);
+  border-left: 3px solid var(--blue);
+  padding: 0.9rem 1.1rem;
+  margin-bottom:0.8rem;
+  font-size:0.88rem; color:var(--gray); line-height:1.75;
+}
+.m-block strong { color:var(--dark); display:block; margin-bottom:0.3rem; font-size:0.9rem; }
+.prompt-box {
+  background: #0B1120; border-radius:var(--radius-sm);
+  padding:1rem 1.2rem; margin:0.5rem 0 1rem;
+  font-family:monospace; font-size:0.83rem;
+  color:#7DD3FC; line-height:1.7;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.badge-green { background:#DCFCE7; color:#166534; border-radius:50px; padding:2px 9px; font-size:0.75rem; font-weight:700; }
+.badge-red { background:#FEE2E2; color:#991B1B; border-radius:50px; padding:2px 9px; font-size:0.75rem; font-weight:700; }
+.badge-yellow { background:#FEF9C3; color:#854D0E; border-radius:50px; padding:2px 9px; font-size:0.75rem; font-weight:700; }
+.badge-blue { background:var(--blue-pale); color:var(--blue); border-radius:50px; padding:2px 9px; font-size:0.75rem; font-weight:700; }
+.principle-item {
+  display:flex; gap:1rem; align-items:flex-start;
+  padding:0.7rem 0; border-bottom:1px solid var(--border);
+}
+.principle-item:last-child { border-bottom:none; }
+.p-num-badge {
+  width:26px; height:26px; background:var(--blue); color:#fff;
+  border-radius:50%; font-size:0.78rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .hero-inner{flex-direction:column-reverse; text-align:center;}
+  .hero-chips,.hero-btns{justify-content:center;}
+  .about-grid,.con-grid{grid-template-columns:1fr;}
+  nav{padding:0 4%;}
+  .nav-links{gap:1rem;}
+  .m-body{padding:1.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">PHH · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Trang chủ</a></li>
+    <li><a href="#about">Giới thiệu</a></li>
+    <li><a href="#projects">Bài tập</a></li>
+    <li><a href="#conclusion">Tổng kết</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="pill">🎓 Portfolio Kỹ thuật số · K70I-CN1</div>
+      <h1 class="hero-name">Phạm<br><em>Hoàng Hải</em></h1>
+      <div class="hero-major">Mạng máy tính &amp; Truyền thông dữ liệu</div>
+      <p class="hero-desc">Sinh viên năm nhất tại Đại học Công Nghệ – ĐHQGHN. Portfolio này tổng hợp 6 bài tập kỹ năng số từ môn <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</strong>.</p>
+      <div class="hero-chips">
+        <span class="chip">🏸 Cầu lông</span>
+        <span class="chip">🎵 Âm nhạc</span>
+        <span class="chip">🌏 Du lịch</span>
+        <span class="chip">💻 Công nghệ mạng</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-solid">Xem bài tập →</a>
+        <a href="#about" class="btn-ghost">Về tôi</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="avatar-ring">
+        <img src="data:image/jpeg;base64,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" alt="Phạm Hoàng Hải">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="s-tag">Thông tin cá nhân</div>
+    <h2 class="s-title">Giới thiệu bản thân</h2>
+    <div class="about-grid">
+      <ul class="info-list">
+        <li class="info-row"><span class="i-icon">👤</span><span class="i-label">Họ và tên</span><span class="i-val">Phạm Hoàng Hải</span></li>
+        <li class="info-row"><span class="i-icon">🎂</span><span class="i-label">Ngày sinh</span><span class="i-val">14/10/2007</span></li>
+        <li class="info-row"><span class="i-icon">🆔</span><span class="i-label">MSSV</span><span class="i-val">25023470</span></li>
+        <li class="info-row"><span class="i-icon">🏷️</span><span class="i-label">Lớp</span><span class="i-val">K70I-CN1</span></li>
+        <li class="info-row"><span class="i-icon">🏫</span><span class="i-label">Trường</span><span class="i-val">Đại học Công Nghệ – ĐHQGHN</span></li>
+        <li class="info-row"><span class="i-icon">📚</span><span class="i-label">Ngành học</span><span class="i-val">Mạng máy tính và Truyền thông dữ liệu</span></li>
+        <li class="info-row"><span class="i-icon">❤️</span><span class="i-label">Sở thích</span><span class="i-val">Cầu lông, nghe nhạc, khám phá du lịch</span></li>
+      </ul>
+      <div>
+        <div class="goal-box">
+          <h3>🎯 Mục tiêu học tập &amp; Định hướng</h3>
+          <ul>
+            <li>Nắm vững nền tảng mạng máy tính và hệ thống truyền thông</li>
+            <li>Phát triển kỹ năng số và sử dụng AI có trách nhiệm</li>
+            <li>Hướng tới kỹ sư mạng hoặc chuyên gia an toàn thông tin</li>
+            <li>Rèn luyện tư duy phản biện và giải quyết vấn đề thực tế</li>
+          </ul>
+        </div>
+        <div class="mission-note">
+          <strong>Mục tiêu Portfolio này:</strong> Thể hiện kỹ năng số đã học qua 6 bài tập thành phần, lưu trữ sản phẩm học tập để dễ dàng truy cập và chia sẻ trong tương lai.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="s-tag">Bài tập thành phần</div>
+    <h2 class="s-title">6 Dự án &amp; Bài tập học tập</h2>
+    <div class="cards-grid">
+
+      <div class="p-card" onclick="openM('m1')">
+        <div class="p-card-head">
+          <div class="p-num">01</div>
+          <div><div class="p-badge">Mục 1.4 · Bài tập 1</div><div class="p-title">Thao tác cơ bản với tệp tin và thư mục</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Thực hành 12 thao tác quản lý hệ thống tệp trên Windows: tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp/thư mục.</p>
+          <div class="p-tags"><span class="p-tag">File Explorer</span><span class="p-tag">Windows OS</span><span class="p-tag">Tổ chức tệp tin</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+      <div class="p-card" onclick="openM('m2')">
+        <div class="p-card-head">
+          <div class="p-num">02</div>
+          <div><div class="p-badge">Mục 2.4 · Bài tập 2</div><div class="p-title">Tìm kiếm &amp; Đánh giá thông tin học thuật</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Nghiên cứu tấn công Phishing trong an ninh mạng bằng toán tử tìm kiếm nâng cao, đánh giá 7 nguồn học thuật theo tiêu chí chuẩn.</p>
+          <div class="p-tags"><span class="p-tag">IEEE / ACM</span><span class="p-tag">OWASP / NIST</span><span class="p-tag">An ninh mạng</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+      <div class="p-card" onclick="openM('m3')">
+        <div class="p-card-head">
+          <div class="p-num">03</div>
+          <div><div class="p-badge">Mục 3.4 · Bài tập 2</div><div class="p-title">Viết Prompt hiệu quả cho AI</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Xây dựng và so sánh 3 cấp độ Prompt (cơ bản → cải tiến → nâng cao) cho 3 tác vụ học tập, phân tích 6 nguyên tắc hiệu quả.</p>
+          <div class="p-tags"><span class="p-tag">Prompt Engineering</span><span class="p-tag">Chain-of-thought</span><span class="p-tag">Few-shot</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+      <div class="p-card" onclick="openM('m4')">
+        <div class="p-card-head">
+          <div class="p-num">04</div>
+          <div><div class="p-badge">Mục 4.4 · Bài tập 3</div><div class="p-title">Công cụ hợp tác trực tuyến nhóm</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Dự án nhóm "Nâng cao ý thức an toàn giao thông cho sinh viên" sử dụng Google Workspace: Docs, Sheets, Drive.</p>
+          <div class="p-tags"><span class="p-tag">Google Docs</span><span class="p-tag">Google Drive</span><span class="p-tag">Làm việc nhóm</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+      <div class="p-card" onclick="openM('m5')">
+        <div class="p-card-head">
+          <div class="p-num">05</div>
+          <div><div class="p-badge">Mục 5.4 · Bài tập 2</div><div class="p-title">AI tạo sinh trong sáng tạo nội dung số</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Dự án "Nông nghiệp đô thị – Thành phố thông minh" tích hợp 3 AI: Gemini (văn bản), Midjourney (hình ảnh), Canva AI (thiết kế).</p>
+          <div class="p-tags"><span class="p-tag">Google Gemini</span><span class="p-tag">Midjourney</span><span class="p-tag">Canva AI</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+      <div class="p-card" onclick="openM('m6')">
+        <div class="p-card-head">
+          <div class="p-num">06</div>
+          <div><div class="p-badge">Mục 6.4 · Bài tập 4</div><div class="p-title">Sử dụng AI có trách nhiệm trong học tập</div></div>
+        </div>
+        <div class="p-card-body">
+          <p class="p-desc">Nghiên cứu chính sách AI tại ĐHQGHN, Harvard, Oxford và xây dựng bộ 7 nguyên tắc sử dụng AI cá nhân có trách nhiệm.</p>
+          <div class="p-tags"><span class="p-tag">Đạo đức AI</span><span class="p-tag">Liêm chính học thuật</span><span class="p-tag">Chính sách</span></div>
+          <div class="p-more">Xem nội dung bài tập →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="s-tag">Trang tổng kết</div>
+    <h2 class="s-title">Nhìn lại hành trình học tập</h2>
+    <div class="con-grid">
+      <div class="con-card">
+        <div class="con-icon">💡</div>
+        <h3>Trải nghiệm &amp; Cảm nhận</h3>
+        <p>Quá trình xây dựng Portfolio giúp tôi nhận ra công nghệ số không chỉ là công cụ mà còn là ngôn ngữ tư duy mới. Từ quản lý file đến dùng AI, mỗi bài học đều kết nối chặt với ngành mạng máy tính đang theo học.</p>
+      </div>
+      <div class="con-card">
+        <div class="con-icon">🚀</div>
+        <h3>Kỹ năng quan trọng nhất</h3>
+        <p>Viết Prompt hiệu quả và sử dụng AI có trách nhiệm là hai kỹ năng tâm đắc nhất. Người giỏi không phải biết nhiều mà là biết cách đặt câu hỏi đúng và phê phán kết quả một cách thông minh.</p>
+      </div>
+      <div class="con-card">
+        <div class="con-icon">⚡</div>
+        <h3>Thách thức &amp; Bài học</h3>
+        <p>Thách thức lớn nhất là cân bằng giữa tận dụng AI và duy trì tư duy độc lập. AI là công cụ "sơ chế" – sáng tạo và phán đoán cuối cùng vẫn phải đến từ con người. Đây là bài học nền tảng cho sự nghiệp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><b>Phạm Hoàng Hải</b> · MSSV 25023470 · K70I-CN1 · Đại học Công Nghệ – ĐHQGHN</p>
+  <p style="margin-top:0.5rem;">
+    <a href="mailto:25023470@gmail.com" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.9rem;">
+      ✉ 25023470@gmail.com
+    </a>
+  </p>
+  <p style="margin-top:0.4rem;font-size:0.78rem;">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+</footer>
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+
+<!-- MODAL 1 -->
+<div class="overlay" id="m1">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m1')">✕</button>
+    <h2>Bài 1 – Thao tác cơ bản với tệp tin và thư mục</h2>
+    <p>Bài tập 1 · Mục 1.4 | Nhập môn Công nghệ số</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">Mục tiêu bài tập</div>
+      <p>Thực hành toàn bộ thao tác quản lý tệp tin và thư mục trên Windows thông qua File Explorer, xây dựng cấu trúc thư mục tối ưu và áp dụng quy tắc đặt tên chuẩn hóa.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Các bước thực hiện (12 thao tác)</div>
+      <ul>
+        <li><strong>Bước 1 – Mở File Explorer:</strong> Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.</li>
+        <li><strong>Bước 2 – Truy cập ổ đĩa/thư mục:</strong> Ở cột bên trái, nhấp vào This PC → nhấp đúp vào ổ D: (hoặc E:). Nếu chỉ có ổ C:, vào thư mục Documents.</li>
+        <li><strong>Bước 3 – Tạo thư mục mới:</strong> Nhấp chuột phải → New → Folder. Đặt tên: <code>ThucHanh_PhamHoangHai</code>. Nhấn Enter.</li>
+        <li><strong>Bước 4 – Vào thư mục vừa tạo:</strong> Nhấp đúp vào thư mục <code>ThucHanh_PhamHoangHai</code>.</li>
+        <li><strong>Bước 5 – Tạo tệp văn bản:</strong> Nhấp chuột phải → New → Text Document. Đặt tên là <code>GhiChu.txt</code>.</li>
+        <li><strong>Bước 6 – Đổi tên tệp tin:</strong> Nhấp chuột phải → Rename. Đổi thành <code>GhiChuQuanTrong.txt</code>.</li>
+        <li><strong>Bước 7 – Tạo thư mục con:</strong> Nhấp chuột phải → New → Folder. Đặt tên là <code>TaiLieu</code>.</li>
+        <li><strong>Bước 8 – Sao chép tệp (Copy &amp; Paste):</strong> Chọn tệp → Ctrl+C → vào thư mục đích → Ctrl+V.</li>
+        <li><strong>Bước 9 – Di chuyển tệp (Cut &amp; Paste):</strong> Chọn tệp → Ctrl+X → vào thư mục đích → Ctrl+V.</li>
+        <li><strong>Bước 10 – Xóa tệp tin:</strong> Nhấp chuột phải → Delete. Tệp chuyển vào Recycle Bin.</li>
+        <li><strong>Bước 11 – Xóa vĩnh viễn:</strong> Chọn tệp → Shift + Delete → xác nhận. Tệp bị xóa vĩnh viễn, không qua Thùng rác.</li>
+        <li><strong>Bước 12 – Khôi phục từ Thùng rác:</strong> Mở Recycle Bin → tìm tệp → nhấp chuột phải → Restore.</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Kết quả &amp; Cấu trúc thư mục tối ưu</div>
+      <div class="m-block">
+        <strong>📁 Cấu trúc thư mục đã tạo:</strong>
+        D:\ThucHanh_PhamHoangHai\<br>
+        &nbsp;&nbsp;&nbsp;├── GhiChuQuanTrong.txt<br>
+        &nbsp;&nbsp;&nbsp;└── TaiLieu\<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── (các tệp di chuyển vào đây)
+      </div>
+      <p>Quy tắc đặt tên: Không dùng tiếng Việt có dấu, không có khoảng trắng, dùng dấu gạch dưới (_) phân cách, tên phản ánh nội dung rõ ràng. Nắm vững các phím tắt: Ctrl+C (copy), Ctrl+X (cut), Ctrl+V (paste), Shift+Delete (xóa vĩnh viễn).</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="overlay" id="m2">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m2')">✕</button>
+    <h2>Bài 2 – Tìm kiếm &amp; Đánh giá thông tin học thuật</h2>
+    <p>Bài tập 2 · Mục 2.4 | Chủ đề: Tấn công Phishing &amp; An ninh mạng</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">I. Giới thiệu</div>
+      <p>An ninh mạng (Cyber Security) trở thành lĩnh vực quan trọng trong thời đại số. Báo cáo nghiên cứu về <strong>Phishing</strong> – hình thức tấn công lợi dụng sự thiếu cảnh giác của người dùng để đánh cắp thông tin nhạy cảm như mật khẩu, thông tin ngân hàng. Theo OWASP, đây là một trong những mối đe dọa phổ biến nhất hiện nay.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">II. Tổng quan về tấn công Phishing</div>
+      <ul>
+        <li><strong>Email phishing:</strong> Gửi email giả mạo từ ngân hàng hoặc dịch vụ nổi tiếng</li>
+        <li><strong>Spear phishing:</strong> Nhắm vào một cá nhân hoặc tổ chức cụ thể</li>
+        <li><strong>Smishing:</strong> Tấn công qua tin nhắn SMS</li>
+        <li><strong>Vishing:</strong> Tấn công qua cuộc gọi điện thoại</li>
+      </ul>
+      <p style="margin-top:0.8rem;"><strong>Tác động:</strong> Mất quyền truy cập tài khoản, thiệt hại tài chính, rò rỉ dữ liệu doanh nghiệp, ảnh hưởng uy tín tổ chức.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">III. Các kỹ thuật phát hiện Phishing</div>
+      <div class="m-block">
+        <strong>1. Dựa trên Machine Learning</strong>
+        Phân tích cấu trúc URL, nội dung email, hành vi người dùng. Thuật toán: Decision Tree, Random Forest, Neural Network. Độ chính xác cao, thích ứng tốt với tấn công mới.
+      </div>
+      <div class="m-block">
+        <strong>2. Blacklist / Whitelist</strong>
+        Blacklist: danh sách website độc hại đã biết. Whitelist: website an toàn. Nhược điểm: không phát hiện website phishing mới, phụ thuộc cập nhật dữ liệu.
+      </div>
+      <div class="m-block">
+        <strong>3. Dựa trên Heuristic</strong>
+        Phát hiện qua đặc điểm đáng ngờ: URL dài bất thường, tên miền giả mạo, thiếu chứng chỉ bảo mật SSL.
+      </div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">IV. Biện pháp phòng chống</div>
+      <ul>
+        <li><strong>Nâng cao nhận thức người dùng:</strong> Không nhấp link lạ, kiểm tra kỹ địa chỉ email người gửi</li>
+        <li><strong>Xác thực đa yếu tố (MFA):</strong> Mật khẩu + Mã OTP + Sinh trắc học</li>
+        <li><strong>Tiêu chuẩn NIST:</strong> Khung an ninh mạng (Cybersecurity Framework), quản lý rủi ro</li>
+        <li><strong>Hệ thống lọc email:</strong> Phát hiện spam, ngăn chặn email độc hại tự động</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">V. Bảng đánh giá nguồn tài liệu</div>
+      <table class="m-table">
+        <tr><th>Nguồn</th><th>Tác giả</th><th>Năm</th><th>Nơi xuất bản</th><th>Độ tin cậy</th></tr>
+        <tr><td>Bài báo 1</td><td>Smith</td><td>2023</td><td>IEEE</td><td><span class="badge-green">Cao</span></td></tr>
+        <tr><td>Bài báo 2</td><td>Nguyen</td><td>2022</td><td>ACM</td><td><span class="badge-green">Cao</span></td></tr>
+        <tr><td>Bài báo 3</td><td>Kumar</td><td>2021</td><td>Journal</td><td><span class="badge-yellow">Trung bình</span></td></tr>
+        <tr><td>OWASP</td><td>Tổ chức</td><td>2023</td><td>OWASP</td><td><span class="badge-green">Rất cao</span></td></tr>
+        <tr><td>NIST</td><td>Tổ chức</td><td>2022</td><td>NIST</td><td><span class="badge-green">Rất cao</span></td></tr>
+        <tr><td>Sách</td><td>Stallings</td><td>2020</td><td>Pearson</td><td><span class="badge-green">Cao</span></td></tr>
+        <tr><td>Website</td><td>Blog</td><td>2021</td><td>Internet</td><td><span class="badge-red">Thấp</span></td></tr>
+      </table>
+      <p style="margin-top:0.8rem;font-size:0.85rem;color:var(--gray-light);">Tiêu chí đánh giá: Uy tín tác giả, nơi xuất bản (IEEE/ACM: cao nhất), số lượng trích dẫn, tính cập nhật.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">VII. Kết luận</div>
+      <p>Phishing là mối đe dọa lớn nhất trong an ninh mạng. Cần kết hợp: Machine Learning phát hiện tự động + MFA xác thực + NIST Framework quản lý rủi ro + đào tạo nhận thức người dùng. Ứng dụng AI sẽ tiếp tục nâng cao khả năng phòng chống trong tương lai.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 3 -->
+<div class="overlay" id="m3">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m3')">✕</button>
+    <h2>Bài 3 – Viết Prompt hiệu quả cho AI</h2>
+    <p>Bài tập 2 · Mục 3.4 | 3 tác vụ × 3 cấp độ prompt</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">Tác vụ 1 – Tóm tắt văn bản</div>
+      <p style="margin-bottom:0.5rem;">Chủ đề: Hiện tượng xâm nhập mặn</p>
+      <div class="m-block"><strong>Prompt cơ bản:</strong> "Tóm tắt đoạn văn bản sau."</div>
+      <div class="m-block"><strong>Prompt cải tiến:</strong> "Hãy tóm tắt đoạn văn bản về hiện tượng xâm nhập mặn sau đây trong khoảng 5 câu, sử dụng ngôn ngữ đơn giản, dễ hiểu."</div>
+      <div class="m-block"><strong>Prompt nâng cao:</strong> "Đóng vai một giáo viên THPT, hãy tóm tắt nội dung sau về hiện tượng xâm nhập mặn thành 5 ý chính, mỗi ý 1-2 câu, theo định dạng danh sách, ngôn ngữ phù hợp với học sinh lớp 10. Sau đó nêu 1 ứng dụng thực tế trong cuộc sống."</div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Tác vụ 2 – Giải thích khái niệm phức tạp</div>
+      <div class="m-block"><strong>Prompt cơ bản:</strong> "Giải thích TCP/IP là gì."</div>
+      <div class="m-block"><strong>Prompt cải tiến:</strong> "Giải thích giao thức TCP/IP cho sinh viên năm nhất ngành mạng máy tính, dùng ví dụ thực tế dễ hiểu, khoảng 150 từ."</div>
+      <div class="m-block"><strong>Prompt nâng cao:</strong> "Đóng vai giảng viên đại học, hãy giải thích giao thức TCP/IP theo cấu trúc: (1) Định nghĩa, (2) Cách hoạt động (dùng ví dụ gửi thư điện tử), (3) Tầm quan trọng với mạng Internet. Phong cách học thuật nhưng dễ hiểu, giới hạn 200 từ."</div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Tác vụ 3 – Tạo bộ câu hỏi ôn tập</div>
+      <div class="m-block"><strong>Prompt cơ bản:</strong> "Tạo câu hỏi ôn tập về mạng máy tính."</div>
+      <div class="m-block"><strong>Prompt cải tiến:</strong> "Tạo 5 câu hỏi trắc nghiệm về giao thức mạng cho sinh viên năm nhất, có đáp án đúng, độ khó trung bình."</div>
+      <div class="m-block"><strong>Prompt nâng cao:</strong> "Đóng vai giảng viên đại học, tạo bộ 5 câu hỏi trắc nghiệm ôn tập chủ đề 'Giao thức mạng TCP/IP' cho sinh viên năm nhất. Yêu cầu: mỗi câu có 4 lựa chọn A/B/C/D, đánh dấu đáp án đúng bằng ✓, có giải thích ngắn (1-2 câu) tại sao đáp án đó đúng. Độ khó tăng dần từ câu 1 đến câu 5."</div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">6 Tiêu chí Prompt hiệu quả</div>
+      <ul>
+        <li><strong>Clarity (Rõ ràng):</strong> Nêu rõ yêu cầu cần làm gì, tránh mơ hồ, giúp mô hình hiểu đúng mục tiêu ngay từ đầu</li>
+        <li><strong>Context (Ngữ cảnh):</strong> Xác định vai trò (giảng viên, chuyên gia), đối tượng (sinh viên năm nhất), giúp điều chỉnh mức độ khó</li>
+        <li><strong>Structure (Cấu trúc):</strong> Chia yêu cầu thành từng ý cụ thể (số câu hỏi, có đáp án, có giải thích)</li>
+        <li><strong>Output format (Định dạng đầu ra):</strong> Yêu cầu dạng bảng, danh sách, code... giúp kết quả dễ đọc, dễ sử dụng</li>
+        <li><strong>Constraints (Ràng buộc):</strong> Giới hạn độ dài, độ khó, phong cách – tránh trả lời lan man</li>
+        <li><strong>Kỹ thuật nâng cao:</strong> Role prompting (nhập vai), Few-shot (ví dụ mẫu), Chain-of-thought (suy luận từng bước)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 4 -->
+<div class="overlay" id="m4">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m4')">✕</button>
+    <h2>Bài 4 – Công cụ hợp tác trực tuyến nhóm</h2>
+    <p>Bài tập 3 · Mục 4.4 | Đề tài: An toàn giao thông cho sinh viên</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">Thông tin dự án</div>
+      <ul>
+        <li><strong>Đề tài:</strong> Nâng cao ý thức an toàn giao thông cho sinh viên</li>
+        <li><strong>Họ và tên:</strong> Phạm Hoàng Hải · MSSV: 25023470</li>
+        <li><strong>Nhóm:</strong> 4 thành viên · Trường: Đại học Công Nghệ</li>
+        <li><strong>Vai trò cá nhân:</strong> Thành viên phụ trách nội dung</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Các tác vụ cá nhân đã thực hiện</div>
+      <div class="m-block">
+        <strong>2.1. Tìm kiếm thông tin và tài liệu</strong>
+        Tìm kiếm các nguồn về: thực trạng vi phạm giao thông của sinh viên, lỗi thường gặp, nguyên nhân tai nạn, biện pháp nâng cao ý thức. Tham khảo thêm bài báo và số liệu thực tế từ internet.
+      </div>
+      <div class="m-block">
+        <strong>2.2. Soạn thảo nội dung trên Google Docs</strong>
+        Viết trực tiếp các phần: Thực trạng an toàn giao thông, Nguyên nhân vi phạm của sinh viên, Giải pháp đề xuất. Thường xuyên chỉnh sửa câu từ cho mạch lạc, dễ hiểu.
+      </div>
+      <div class="m-block">
+        <strong>2.3. Trao đổi và phối hợp với nhóm</strong>
+        Tham gia nhóm chat để cập nhật yêu cầu từ trưởng nhóm, nhận góp ý, bổ sung ý còn thiếu, rút gọn nội dung dài dòng.
+      </div>
+      <div class="m-block">
+        <strong>2.4. Hoàn thiện nội dung cuối cùng</strong>
+        Rà soát lại tất cả phần phụ trách, kiểm tra lỗi chính tả, đảm bảo nội dung phù hợp chủ đề chung.
+      </div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Phân tích hiệu quả công cụ</div>
+      <table class="m-table">
+        <tr><th>Công cụ</th><th>Chức năng</th><th>Lợi ích thực tế</th></tr>
+        <tr><td><strong>Google Docs</strong></td><td>Soạn thảo cộng tác</td><td>Nhiều người chỉnh sửa đồng thời, tự động lưu, theo dõi lịch sử</td></tr>
+        <tr><td><strong>Google Sheets</strong></td><td>Phân công &amp; tiến độ</td><td>Rõ nhiệm vụ, chủ động thời gian, biết tiến độ nhóm</td></tr>
+        <tr><td><strong>Google Drive</strong></td><td>Lưu trữ &amp; chia sẻ</td><td>Dễ truy cập, không lo mất file, chia sẻ nhanh</td></tr>
+        <tr><td><strong>Chat nhóm</strong></td><td>Trao đổi nhanh</td><td>Phối hợp linh hoạt, phản hồi kịp thời</td></tr>
+      </table>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Khó khăn &amp; Cách giải quyết</div>
+      <ul>
+        <li><strong>Khó chọn lọc thông tin:</strong> → Ưu tiên thông tin ngắn gọn, đúng trọng tâm, dễ hiểu</li>
+        <li><strong>Ý kiến thành viên khác nhau:</strong> → Trao đổi nhóm, chọn phương án hợp lý nhất qua thống nhất</li>
+        <li><strong>Thời gian thực hiện ngắn:</strong> → Chủ động hoàn thành trước deadline để còn thời gian chỉnh sửa</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">Minh chứng đính kèm</div>
+      <p>Link tài liệu nhóm trên Google Drive: <a href="https://drive.google.com/drive/folders/1de_GIgV8ubLFjEayoXLUYB2ACG77sNfX?usp=sharing" target="_blank" style="color:var(--blue);">drive.google.com/drive/folders/...</a></p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 5 -->
+<div class="overlay" id="m5">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m5')">✕</button>
+    <h2>Bài 5 – AI tạo sinh trong sáng tạo nội dung số</h2>
+    <p>Bài tập 2 · Mục 5.4 | Dự án: Nông nghiệp đô thị &amp; Thành phố thông minh</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">I. Tên dự án &amp; Công cụ sử dụng</div>
+      <p><strong>Tên:</strong> Bài viết và Infographic "Nông nghiệp đô thị – Giải pháp xanh cho thành phố thông minh"</p>
+      <p style="margin-top:0.5rem;"><strong>Công cụ:</strong> Google Gemini (văn bản) · Midjourney (hình ảnh) · Canva AI (thiết kế)</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">II. Quy trình sử dụng AI &amp; Tích hợp sáng tạo</div>
+      <div class="m-block">
+        <strong>1. Google Gemini – Tạo nội dung văn bản</strong>
+        Mục đích: Lập dàn ý và viết bản nháp 800 từ cho bài blog.
+      </div>
+      <div class="prompt-box">"Đóng vai một chuyên gia phát triển bền vững, hãy lập một dàn ý chi tiết và viết bản nháp (khoảng 800 từ) cho một bài blog về 'Nông nghiệp đô thị: Tương lai của các thành phố bền vững'. Cấu trúc cần có: Mở đầu thu hút, 3 lợi ích chính, 2 thách thức và phần kết luận kêu gọi hành động. Giọng văn hiện đại, dễ hiểu."</div>
+      <p style="font-size:0.88rem;color:var(--gray);margin-bottom:1rem;"><strong>Chỉnh sửa cá nhân (>50%):</strong> Cắt bỏ 30% nội dung thừa về lịch sử. Bổ sung số liệu thực tế về ngập lụt và ô nhiễm tại Hà Nội/TP.HCM. Sửa câu văn AI sang tiếng Việt tự nhiên, có nhịp điệu hơn.</p>
+      <div class="m-block">
+        <strong>2. Midjourney – Tạo Hero Image</strong>
+        Mục đích: Tạo ảnh bìa thành phố xanh tương lai mang tính nghệ thuật.
+      </div>
+      <div class="prompt-box">/imagine prompt: A futuristic smart city integrated with lush green vertical farming skyscrapers, hyper-realistic, cinematic lighting, eco-friendly architecture, bright and optimistic atmosphere, 8k resolution, photorealistic --ar 16:9</div>
+      <p style="font-size:0.88rem;color:var(--gray);margin-bottom:1rem;"><strong>Chỉnh sửa:</strong> Chọn 1/4 bức có bố cục tốt nhất. Đưa vào Photoshop chỉnh sáng +10%. Xóa chi tiết "ảo giác AI" ở góc ảnh.</p>
+      <div class="m-block">
+        <strong>3. Canva AI – Thiết kế Infographic</strong>
+        Sử dụng Magic Design với prompt: "Infographic về lợi ích của nông nghiệp đô thị, tông xanh lá và trắng, hiện đại, tối giản."
+        Chỉnh sửa thủ công 60% thời gian: thay font → Montserrat, chọn lại icon vector phù hợp ngữ cảnh.
+      </div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">III. Bảng so sánh 3 công cụ AI</div>
+      <table class="m-table">
+        <tr><th>Tiêu chí</th><th>Gemini (Text)</th><th>Midjourney (Image)</th><th>Canva AI (Design)</th></tr>
+        <tr><td><strong>Điểm mạnh</strong></td><td>Tổng hợp nhanh, nắm bắt prompt phức tạp tốt</td><td>Thẩm mỹ vượt trội, chi tiết photorealistic cao</td><td>Tiện lợi, vượt qua "trang giấy trắng" nhanh</td></tr>
+        <tr><td><strong>Điểm yếu</strong></td><td>Thiếu cảm xúc cá nhân, hay lặp từ</td><td>Khó kiểm soát chi tiết nhỏ, chữ trong ảnh vô nghĩa</td><td>Layout rập khuôn, lỗi font tiếng Việt</td></tr>
+        <tr><td><strong>Hiệu quả</strong></td><td>Giảm 80% thời gian lập dàn ý</td><td>Loại bỏ phụ thuộc ảnh stock</td><td>Đẩy nhanh dàn trang, cần can thiệp lớn</td></tr>
+      </table>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">IV. Vấn đề đạo đức cần cân nhắc</div>
+      <ul>
+        <li><strong>Bản quyền:</strong> Midjourney học từ hàng triệu tác phẩm nghệ sĩ chưa được đồng ý – cần cực kỳ cẩn trọng khi dùng thương mại</li>
+        <li><strong>Hallucination:</strong> Gemini có thể đưa số liệu sai – trách nhiệm fact-check thuộc về người sáng tạo hoàn toàn</li>
+        <li><strong>Minh bạch:</strong> Phải trung thực với độc giả về việc sản phẩm có sự hỗ trợ của AI</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">V. Kết luận</div>
+      <p>Quy trình sáng tạo thay đổi từ tuyến tính → vòng lặp song song: Prompt AI → Phân tích → Điều chỉnh → Hoàn thiện. Thời gian thực hiện giảm từ 3 ngày xuống còn 1 ngày. AI là "trợ lý sơ chế" – người sáng tạo vẫn phải là "kiến trúc sư" sắp xếp, chọn lọc và thổi hồn vào tác phẩm.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 6 -->
+<div class="overlay" id="m6">
+<div class="modal">
+  <div class="m-head">
+    <button class="m-close" onclick="closeM('m6')">✕</button>
+    <h2>Bài 6 – Sử dụng AI có trách nhiệm trong học tập</h2>
+    <p>Bài tập 4 · Mục 6.4 | Chính sách, thực hành &amp; Nguyên tắc cá nhân</p>
+  </div>
+  <div class="m-body">
+    <div class="m-section">
+      <div class="m-section-title">I. Mở đầu</div>
+      <p>AI (ChatGPT, Google Gemini, Microsoft Copilot...) đang trở thành công cụ hỗ trợ phổ biến trong giáo dục: tìm kiếm thông tin, xây dựng ý tưởng, hỗ trợ viết báo cáo. Tuy nhiên, nếu không sử dụng đúng cách, AI có thể gây gian lận, đạo văn, phụ thuộc công nghệ và giảm khả năng tư duy độc lập của sinh viên.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">II. Nghiên cứu chính sách AI tại các trường đại học</div>
+      <div class="m-block">
+        <strong>ĐHQGHN (trong đó có Đại học Công Nghệ)</strong>
+        Khuyến khích ứng dụng công nghệ hỗ trợ học tập. Sinh viên phải đảm bảo trung thực học thuật và tự chịu trách nhiệm về nội dung nộp. Không được sao chép hoàn toàn nội dung AI để nộp như sản phẩm cá nhân.
+      </div>
+      <div class="m-block">
+        <strong>Harvard University &amp; University of Oxford</strong>
+        Yêu cầu: (1) Công khai việc sử dụng AI nếu có, (2) Kiểm chứng thông tin do AI tạo ra, (3) Không dùng AI gian lận trong thi cử hoặc làm bài thay hoàn toàn.
+      </div>
+      <p><strong>Xu hướng chung:</strong> Xem AI là công cụ hỗ trợ, không cấm tuyệt đối nhưng phải có giới hạn rõ ràng và người học phải duy trì vai trò chủ động.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">III. Thực hiện nhiệm vụ học tập với AI</div>
+      <p style="margin-bottom:0.6rem;"><strong>Nhiệm vụ:</strong> Chuẩn bị bài thuyết trình "Tác động của AI trong giáo dục đại học"</p>
+      <div class="prompt-box">Prompt 1: "Hãy lập dàn ý cho bài thuyết trình 5 phút về tác động của AI trong giáo dục đại học."
+Prompt 2: "Nêu các lợi ích và rủi ro của AI trong học tập đối với sinh viên."
+Prompt 3: "Gợi ý một số giải pháp sử dụng AI có trách nhiệm trong học thuật."</div>
+      <p><strong>Đánh giá &amp; Chỉnh sửa đầu ra AI:</strong> Nội dung AI đầy đủ nhưng còn khái quát, chưa sát thực tế Việt Nam. Tôi đã bổ sung ví dụ sinh viên Việt Nam, rút gọn ý dài dòng, chỉnh sửa diễn đạt theo phong cách cá nhân, kiểm tra lại các thông tin trước khi sử dụng.</p>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">IV. Phân tích vấn đề đạo đức</div>
+      <ul>
+        <li><strong>Ranh giới hỗ trợ vs Gian lận:</strong> Nếu người học sao chép hoàn toàn nội dung AI và nộp như sản phẩm cá nhân → đó là gian lận học thuật. AI chỉ hợp lý khi đóng vai hỗ trợ.</li>
+        <li><strong>Quyền sở hữu trí tuệ:</strong> Nội dung AI dựa trên lượng dữ liệu lớn từ nhiều nguồn → nguy cơ trùng lặp. Cần kiểm tra, trích dẫn nguồn phù hợp và minh bạch về việc dùng AI.</li>
+        <li><strong>Tác động kỹ năng:</strong> Lạm dụng AI → giảm tư duy phản biện, thiếu kỹ năng nghiên cứu độc lập, hình thành tâm lý phụ thuộc công nghệ.</li>
+      </ul>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">V. Bộ nguyên tắc cá nhân sử dụng AI có trách nhiệm</div>
+      <div class="principle-item"><div class="p-num-badge">1</div><div>Chỉ sử dụng AI như công cụ <strong>hỗ trợ</strong> học tập, không thay thế hoàn toàn tư duy cá nhân.</div></div>
+      <div class="principle-item"><div class="p-num-badge">2</div><div>Luôn <strong>kiểm chứng thông tin</strong> do AI cung cấp trước khi sử dụng.</div></div>
+      <div class="principle-item"><div class="p-num-badge">3</div><div>Không <strong>sao chép nguyên văn</strong> nội dung AI tạo ra để nộp bài.</div></div>
+      <div class="principle-item"><div class="p-num-badge">4</div><div><strong>Minh bạch và trung thực</strong> khi sử dụng AI trong học thuật.</div></div>
+      <div class="principle-item"><div class="p-num-badge">5</div><div>Tôn trọng <strong>bản quyền và quyền sở hữu trí tuệ</strong> của các tác giả.</div></div>
+      <div class="principle-item"><div class="p-num-badge">6</div><div>Sử dụng AI để <strong>phát triển kỹ năng học tập</strong> thay vì phụ thuộc hoàn toàn.</div></div>
+      <div class="principle-item"><div class="p-num-badge">7</div><div><strong>Tuân thủ quy định</strong> của nhà trường về việc sử dụng AI trong học tập và nghiên cứu.</div></div>
+    </div>
+    <div class="m-section">
+      <div class="m-section-title">VII. Kết luận</div>
+      <p>AI không nên bị cấm hoàn toàn mà cần được sử dụng có trách nhiệm, minh bạch và hợp lý. Người học phải giữ vai trò chủ động trong tiếp thu kiến thức, đồng thời biết tận dụng AI như công cụ hỗ trợ nâng cao hiệu quả học tập trong thời đại công nghệ số.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+function openM(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',function(e){
+    if(e.target===this) closeM(this.id);
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(m=>closeM(m.id));
+});
+</script>
+</body>
+</html>
